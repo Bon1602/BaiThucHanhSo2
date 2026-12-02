@@ -50,8 +50,6 @@ float cheophu(float a[100][100], int n){
     return count;
 }
 int main(){
-    ios::sync_with_stdio(false);
-    cin.tie(NULL);
     int n;
     cout << "Nhap kich thuoc cua ma tran vuong: ";
     cin >> n;
