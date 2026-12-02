@@ -1,0 +1,95 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct HoGiaDinh {
+    string hoTen;
+    float dien[12];
+    float tong;
+};
+
+HoGiaDinh a[100];
+
+void vuotDinhMuc(HoGiaDinh a[], int n, float K) {
+    int count = 0;
+
+    cout << "CAC HO VUOT DINH MUC:";
+    for(int i = 0; i < n; i++) {
+        if(a[i].tong > K) {
+            count++;
+            cout << a[i].hoTen << endl;
+        }
+    }
+
+    cout << "So ho vuot dinh muc la: " << count << endl;
+}
+
+float maxDien(HoGiaDinh a[], int n) {
+    float max = a[0].tong;
+
+    for(int i = 1; i < n; i++) {
+        if(a[i].tong > max) {
+            max = a[i].tong;
+        }
+    }
+
+    return max;
+}
+
+void danhSachMax(HoGiaDinh a[], int n) {
+    float max = maxDien(a, n);
+
+    cout << "\nDANH SACH CAC HO TIEU THU DIEN CAO NHAT\n";
+    cout << "STT-Ho ten-Tong dien\n";
+
+    for(int i = 0; i < n; i++) {
+        if(a[i].tong == max) {
+            cout << i + 1 << "-" << a[i].hoTen << "-" << a[i].tong << endl;
+        }
+    }
+}
+
+int main() {
+    int n;
+    float K;
+
+    cout << "Nhap so ho gia dinh: ";
+    cin >> n;
+
+    if(n <= 0 || n > 100) {
+        cout << "So ho khong hop le!";
+        return 0;
+    }
+
+    for(int i = 0; i < n; i++) {
+        cin.ignore(10000, '\n');
+
+        cout << "\nNhap ho ten chu ho thu " << i + 1 << ": ";
+        getline(cin, a[i].hoTen);
+
+        a[i].tong = 0;
+
+        for(int j = 0; j < 12; j++) {
+            cout << "Nhap dien tieu thu thang " << j + 1 << ": ";
+            cin >> a[i].dien[j];
+
+            a[i].tong += a[i].dien[j];
+        }
+    }
+
+    cout << "\nNhap dinh muc K: ";
+    cin >> K;
+
+    cout << "\nDANH SACH TONG DIEN TIEU THU TRONG NAM\n";
+    cout << "Ho ten-Tong dien\n";
+
+    for(int i = 0; i < n; i++) {
+        cout << a[i].hoTen << "-" << a[i].tong << endl;
+    }
+
+    vuotDinhMuc(a, n, K);
+
+    danhSachMax(a, n);
+
+    return 0;
+}
