@@ -82,8 +82,6 @@ void xoahang (float a[100][100], int m, int n){
     }
 }
 int main(){ 
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
     int m, n;
     cout << "Nhap so hang cua ma tran: ";
     cin >> m;
